@@ -89,7 +89,7 @@
     <section id="projects" class="section section-blush">
       <div class="container reveal">
         <h2 class="section-title">Projects <span class="title-heart" aria-hidden="true">&#10084;</span></h2>
-        <p class="section-sub">Engineering work across rockets, racecars, robots, and software.</p>
+        <p class="section-sub">Engineering work across rockets, racecars, robots, and software. Projects with a link are live on GitHub; the newest builds are listed here while their repos are prepared.</p>
         <div class="projects-grid">
 
           <article class="card project-card">
@@ -183,6 +183,357 @@
           </article>
 
         </div>
+
+        <h3 class="projects-subhead">New Domains</h3>
+        <div class="projects-grid">
+
+          <article class="card project-card">
+            <p class="project-tag">Software &middot; Python</p>
+            <h3>Photo Palette Sorter</h3>
+            <p>
+              Sorts a folder of photos by dominant colour, or pulls a hex palette out of a
+              single image. Built with Python + Pillow: each image is shrunk down, its most
+              frequent colour wins, and palette mode picks up to 5 visually distinct colours.
+            </p>
+            <p class="project-tech">Python &middot; Pillow &middot; Colour Analysis</p>
+            <a class="project-link" href="https://github.com/prachi-07002/photo-palette-sorter" target="_blank" rel="noopener">View the repo &rarr;</a>
+          </article>
+
+          <article class="card project-card">
+            <p class="project-tag">Software &middot; Python</p>
+            <h3>Spotify Mood Playlists</h3>
+            <p>
+              Pick a mood, get a playlist. Five moods &mdash; happy, chill, focus, hype, sad &mdash;
+              mapped to seed genres and target energy and valence, with a live mode that pulls
+              recommendations from the Spotify API and a demo mode that runs anywhere.
+            </p>
+            <p class="project-tech">Python &middot; Spotify API &middot; Demo Mode</p>
+            <a class="project-link" href="https://github.com/prachi-07002/spotify-mood-playlists" target="_blank" rel="noopener">View the repo &rarr;</a>
+          </article>
+
+          <article class="card project-card">
+            <p class="project-tag">Software &middot; Python</p>
+            <h3>Finance Dashboard</h3>
+            <p>
+              Turns a bank or card CSV export into a monthly spending breakdown by category
+              &mdash; no account connections, no credentials. Keyword-matched categorisation,
+              totals by month and category, and a bar chart of where the money goes.
+            </p>
+            <p class="project-tech">Python &middot; CSV &middot; Matplotlib</p>
+            <a class="project-link" href="https://github.com/prachi-07002/finance-dashboard" target="_blank" rel="noopener">View the repo &rarr;</a>
+          </article>
+
+          <article class="card project-card">
+            <p class="project-tag">Software &middot; Game</p>
+            <h3>Tiny Game: Wordle</h3>
+            <p>
+              A complete Wordle clone for the terminal &mdash; no dependencies, just Python.
+              Two-pass feedback scoring handles repeated letters correctly, the classic
+              Wordle edge case.
+            </p>
+            <p class="project-tech">Python &middot; Terminal Game</p>
+            <a class="project-link" href="https://github.com/prachi-07002/tiny-game" target="_blank" rel="noopener">View the repo &rarr;</a>
+          </article>
+
+        </div>
+
+        <h3 class="projects-subhead">Machine Learning &amp; AI</h3>
+        <div class="projects-grid">
+
+          <article class="card project-card">
+            <p class="project-tag">ML &middot; Vector Search</p>
+            <h3>VectorForge</h3>
+            <p>
+              Approximate nearest-neighbour vector search built from scratch in pure Python +
+              NumPy &mdash; HNSW graph search, IVF k-means, scalar and product quantization,
+              with a brute-force baseline. On 10,000 &times; 128-dim vectors: HNSW recall@10
+              0.946 at 1,122 QPS, IVF 3,616 QPS at recall@10 1.000, and product quantization
+              compresses 32&times; at recall@10 0.933. 12/12 tests.
+            </p>
+            <p class="project-tech">Python &middot; NumPy &middot; HNSW &middot; IVF &middot; Quantization</p>
+            <a class="project-link" href="https://github.com/prachi-07002/vectorforge" target="_blank" rel="noopener">View the repo &rarr;</a>
+          </article>
+
+          <article class="card project-card">
+            <p class="project-tag">ML &middot; Neural Networks</p>
+            <h3>Neural Canvas</h3>
+            <p>
+              Draw a digit in your browser and a neural network built entirely from scratch
+              reads it &mdash; a 784&rarr;128&rarr;64&rarr;10 MLP with hand-written backprop and Adam
+              in NumPy, plus a pink drawing-canvas web demo. 100% on a 1,500-digit held-out
+              font test and 30/30 through the live /predict endpoint; 5/5 tests. (Test
+              digits are font-rendered, not real handwriting.)
+            </p>
+            <p class="project-tech">Python &middot; NumPy &middot; Neural Networks &middot; Web Demo</p>
+          </article>
+
+          <article class="card project-card">
+            <p class="project-tag">Hardware &middot; GPU Memory</p>
+            <h3>MemScope</h3>
+            <p>
+              A GPU memory-hierarchy simulator in pure Python stdlib &mdash; a configurable
+              L1 &rarr; L2 &rarr; HBM hierarchy driven by real AI workload traces (tiled GEMM,
+              matvec, streaming, strided, random). Tiling a GEMM 8&times;8 is 5.2&times; faster
+              and 5.2&times; less energy than no tiling on a small-cache config; 8/8 tests.
+            </p>
+            <p class="project-tech">Python &middot; GPU Memory &middot; Cache Simulation</p>
+          </article>
+
+        </div>
+
+        <h3 class="projects-subhead">Systems &amp; Distributed</h3>
+        <div class="projects-grid">
+
+          <article class="card project-card">
+            <p class="project-tag">Systems &middot; Storage Engines</p>
+            <h3>tiny-lsm</h3>
+            <p>
+              A log-structured merge-tree key-value store built from scratch in pure Python
+              &mdash; WAL with CRC32 + fsync, memtable, SSTables with data blocks, sparse
+              index and Bloom filter, compaction, range scan, crash recovery. 20/20 tests;
+              5,879 puts/s, 5,449 gets/s on present keys, 49,973 gets/s on missing keys,
+              163 KiB for 5,000 entries after compaction.
+            </p>
+            <p class="project-tech">Python &middot; Storage Engines &middot; LSM Trees</p>
+          </article>
+
+          <article class="card project-card">
+            <p class="project-tag">Systems &middot; Distributed Consensus</p>
+            <h3>raft-kv</h3>
+            <p>
+              Raft consensus plus a replicated key-value store, from scratch in pure Python
+              stdlib &mdash; leader election, log replication, commit rule, crash recovery and
+              network partitions, driven by a deterministic simulator. A new leader is
+              elected in 170 ms after a crash with all 20 keys intact; the majority keeps
+              writing during a 3-vs-2 split. 11/11 tests.
+            </p>
+            <p class="project-tech">Python &middot; Raft &middot; Distributed Systems</p>
+          </article>
+
+          <article class="card project-card">
+            <p class="project-tag">Systems &middot; CPU Simulation</p>
+            <h3>tiny-rv32</h3>
+            <p>
+              A RISC-V RV32I CPU simulator plus a two-pass assembler, from scratch in pure
+              Python stdlib &mdash; single-cycle core, 30+ instructions, labels and
+              pseudo-instructions, with Fibonacci, factorial, sum and bubble-sort programs
+              verified end to end. ~0.15&ndash;0.17 MIPS; 22/22 tests.
+            </p>
+            <p class="project-tech">Python &middot; RISC-V &middot; CPU Simulation</p>
+          </article>
+
+          <article class="card project-card">
+            <p class="project-tag">Systems &middot; Streaming &amp; CDNs</p>
+            <h3>stream-cdn</h3>
+            <p>
+              A mini video-streaming / content-delivery backend in pure Python stdlib &mdash;
+              consistent hashing with 100 virtual nodes per node, 3&times; chunk replication,
+              failover, adaptive bitrate and an LRU edge cache. Cache hits run ~8&times;
+              faster than replica fetches; reads survive 2 of 3 replicas down; adding a
+              6th node moves only 11.7% of keys. 21/21 tests. Simulated in-process &mdash;
+              fetches are dictionary lookups, not network round-trips.
+            </p>
+            <p class="project-tech">Python &middot; CDNs &middot; Consistent Hashing</p>
+          </article>
+
+        </div>
+
+        <h3 class="projects-subhead">Research &mdash; Smart Manufacturing AI</h3>
+        <div class="projects-grid">
+
+          <article class="card project-card">
+            <p class="project-tag">Research &middot; Anomaly Detection</p>
+            <h3>Factory Anomaly Detector</h3>
+            <p>
+              Unsupervised anomaly detection for a CNC / robot manufacturing cell &mdash;
+              vibration, temperature and torque streams with injected faults (bearing wear,
+              overheating, tool breakage). Isolation Forest and a small autoencoder, both
+              built from scratch in NumPy and fit on normal data only; F1 0.824 and 0.804,
+              with zero windows of detection delay at fault onset. 11/11 tests.
+            </p>
+            <p class="project-tech">Python &middot; NumPy &middot; Anomaly Detection</p>
+            <a class="project-link" href="https://github.com/prachi-07002/factory-anomaly-detector" target="_blank" rel="noopener">View the repo &rarr;</a>
+          </article>
+
+          <article class="card project-card">
+            <p class="project-tag">Research &middot; Predictive Maintenance</p>
+            <h3>Predictive Maintenance &mdash; RUL</h3>
+            <p>
+              Predicts how many cycles a machine has left before failure from its sensor
+              history &mdash; ridge regression and gradient-boosted trees built from scratch in
+              NumPy, trained on 60 run-to-failure units and split by unit, never by row.
+              Learned models cut baseline RMSE by ~74% (71.86 &rarr; 18.47 cycles,
+              R&sup2; 0.898). 13/13 tests.
+            </p>
+            <p class="project-tech">Python &middot; NumPy &middot; Predictive Maintenance</p>
+            <a class="project-link" href="https://github.com/prachi-07002/predictive-maintenance-rul" target="_blank" rel="noopener">View the repo &rarr;</a>
+          </article>
+
+          <article class="card project-card">
+            <p class="project-tag">Research &middot; Computer Vision</p>
+            <h3>Defect Vision Labeler</h3>
+            <p>
+              Synthetic surface-defect image generation, a labelling workflow, and a
+              from-scratch NumPy defect classifier for inspecting manufactured parts &mdash;
+              scratches, dents and cracks on 64&times;64 images. Logistic regression reaches
+              1.000 accuracy on the 100-image held-out test set. 15/15 tests.
+            </p>
+            <p class="project-tech">Python &middot; NumPy &middot; Computer Vision</p>
+            <a class="project-link" href="https://github.com/prachi-07002/defect-vision-labeler" target="_blank" rel="noopener">View the repo &rarr;</a>
+          </article>
+
+          <article class="card project-card">
+            <p class="project-tag">Research &middot; Digital Twins</p>
+            <h3>Digital Twin Cell</h3>
+            <p>
+              A digital twin of a robotic manufacturing cell: a 6-axis robot streams joints,
+              temperatures, cycle times and downtime over an in-process pub/sub bus, and the
+              twin tracks state and computes throughput, OEE and downtime breakdowns into an
+              HTML dashboard. One simulated 8-hour shift: 2,320 parts, 290.0 parts/hour,
+              OEE 94.8%. 15/15 tests.
+            </p>
+            <p class="project-tech">Python &middot; NumPy &middot; Digital Twins &middot; OEE</p>
+            <a class="project-link" href="https://github.com/prachi-07002/digital-twin-cell" target="_blank" rel="noopener">View the repo &rarr;</a>
+          </article>
+
+        </div>
+
+        <h3 class="projects-subhead">Research &mdash; Spiking Neurons</h3>
+        <div class="projects-grid">
+
+          <article class="card project-card">
+            <p class="project-tag">Research &middot; Neuromorphic</p>
+            <h3>LIF Neuron Sim</h3>
+            <p>
+              A leaky integrate-and-fire neuron simulator built from scratch in NumPy &mdash;
+              the software twin of the low-power analog spiking-neuron board for my Spring
+              2027 research. Its f-I curve, rheobase (1.5 nA) and firing rates predict what
+              the board should do before it is soldered; 63 Hz at 3 nA. 13/13 tests.
+            </p>
+            <p class="project-tech">Python &middot; NumPy &middot; Neuromorphic</p>
+            <a class="project-link" href="https://github.com/prachi-07002/lif-neuron-sim" target="_blank" rel="noopener">View the repo &rarr;</a>
+          </article>
+
+          <article class="card project-card">
+            <p class="project-tag">Research &middot; Spiking Neural Networks</p>
+            <h3>SNN MNIST Energy</h3>
+            <p>
+              A small spiking neural network for digit classification, compared head-to-head
+              with a regular ANN on accuracy vs energy per inference. SNN 93.3% vs ANN
+              98.7% &mdash; and the honest finding is that dense rate coding costs more here:
+              the energy figures are a model (176.64 nJ vs 11.78 nJ estimated), not measured
+              hardware. 16 tests.
+            </p>
+            <p class="project-tech">Python &middot; NumPy &middot; Spiking Neural Networks</p>
+            <a class="project-link" href="https://github.com/prachi-07002/snn-mnist-energy" target="_blank" rel="noopener">View the repo &rarr;</a>
+          </article>
+
+          <article class="card project-card">
+            <p class="project-tag">Research &middot; Learning Rules</p>
+            <h3>STDP Learner</h3>
+            <p>
+              Spike-timing-dependent plasticity in pure Python + NumPy: synaptic weights
+              that learn from the timing of spikes, not from backprop &mdash; the learning
+              rule the analog board actually needs. 60 causal pairings move a weight
+              0.50 &rarr; 0.86; the same drive is subthreshold before learning and reliably
+              fires the neuron after. 12/12 tests.
+            </p>
+            <p class="project-tech">Python &middot; NumPy &middot; STDP &middot; Learning Rules</p>
+            <a class="project-link" href="https://github.com/prachi-07002/stdp-learner" target="_blank" rel="noopener">View the repo &rarr;</a>
+          </article>
+
+          <article class="card project-card">
+            <p class="project-tag">Research &middot; Test &amp; Measurement</p>
+            <h3>Neuron Test Bench</h3>
+            <p>
+              Reads oscilloscope CSV exports and measures a spiking neuron&rsquo;s output &mdash;
+              spike count, firing frequency, ISI jitter, amplitude and width &mdash; then
+              checks them against a spec and writes a pass/fail report. The bench that
+              proves the analog board spikes the way it was designed to. 16/16 tests.
+            </p>
+            <p class="project-tech">Python &middot; NumPy &middot; Test &amp; Measurement</p>
+            <a class="project-link" href="https://github.com/prachi-07002/neuron-test-bench" target="_blank" rel="noopener">View the repo &rarr;</a>
+          </article>
+
+        </div>
+
+        <h3 class="projects-subhead">Research &mdash; STEM Education</h3>
+        <div class="projects-grid">
+
+          <article class="card project-card">
+            <p class="project-tag">Research &middot; Qualitative Analysis</p>
+            <h3>Theme Miner</h3>
+            <p>
+              Mines qualitative themes from interview transcripts &mdash; TF-IDF + spherical
+              k-means, implemented from scratch in Python stdlib + NumPy &mdash; and drafts a
+              codebook with theme names, keywords and real example quotes. 8 fictional
+              transcripts &rarr; 4 themes, coherence 0.084; 36/36 tests.
+            </p>
+            <p class="project-tech">Python &middot; NumPy &middot; NLP &middot; TF-IDF</p>
+            <a class="project-link" href="https://github.com/prachi-07002/theme-miner" target="_blank" rel="noopener">View the repo &rarr;</a>
+          </article>
+
+          <article class="card project-card">
+            <p class="project-tag">Research &middot; Qualitative Methods</p>
+            <h3>Qual Coder Reliability</h3>
+            <p>
+              Inter-coder reliability for qualitative research: two coders label the same
+              excerpts and the tool reports how much they agree beyond chance. On 25
+              fictional excerpts: 80% agreement, Cohen&rsquo;s kappa 0.750
+              (&ldquo;substantial&rdquo;), with the worst pair &mdash; confusion vs engagement &mdash;
+              flagged for a codebook rule. 22 tests.
+            </p>
+            <p class="project-tech">Python &middot; Cohen&rsquo;s Kappa &middot; Qualitative Methods</p>
+            <a class="project-link" href="https://github.com/prachi-07002/qual-coder-reliability" target="_blank" rel="noopener">View the repo &rarr;</a>
+          </article>
+
+          <article class="card project-card">
+            <p class="project-tag">Research &middot; Privacy &amp; IRB</p>
+            <h3>Transcript Anonymizer</h3>
+            <p>
+              Redacts names, emails, courses, student IDs, phone numbers and dates from
+              interview transcripts for IRB compliance, with a before/after audit log. 113
+              identifiers redacted across 4 fictional transcripts, leak check 0 remaining
+              &mdash; PASS. 17/17 tests.
+            </p>
+            <p class="project-tech">Python &middot; Privacy &middot; Regex &middot; IRB</p>
+            <a class="project-link" href="https://github.com/prachi-07002/transcript-anonymizer" target="_blank" rel="noopener">View the repo &rarr;</a>
+          </article>
+
+          <article class="card project-card">
+            <p class="project-tag">Research &middot; Survey Analysis</p>
+            <h3>Survey Insights Dashboard</h3>
+            <p>
+              Analyses Likert-scale survey results plus open-ended responses for STEM
+              education interventions, with breakdowns by group and a self-contained HTML
+              report. N=50 fictional respondents; engagement gap 1.19 &mdash; PMaster Game
+              4.62 vs Social Justice in Calculus 3.44. 22 tests.
+            </p>
+            <p class="project-tech">Python &middot; Statistics &middot; Data Visualisation</p>
+            <a class="project-link" href="https://github.com/prachi-07002/survey-insights-dashboard" target="_blank" rel="noopener">View the repo &rarr;</a>
+          </article>
+
+        </div>
+
+        <h3 class="projects-subhead">EPICS &mdash; Purdue Recycling</h3>
+        <div class="projects-grid">
+
+          <article class="card project-card">
+            <p class="project-tag">EPICS &middot; Computer Vision</p>
+            <h3>AI Waste Audit</h3>
+            <p>
+              EPICS project for Purdue Recycling: a computer-vision system that audits
+              recycling and compost contamination from tarp photos &mdash; detecting and
+              segmenting items, classifying material and contaminant status, and computing
+              area-based contamination percentages, with a Streamlit app for human-in-the-loop
+              review. Built with Patrick T. Brown and Anthony Gillund, Purdue Waste and
+              Recycling Operations.
+            </p>
+            <p class="project-tech">Python &middot; Computer Vision &middot; YOLO-seg &middot; Streamlit</p>
+            <a class="project-link" href="https://github.com/prachi-07002/AIWasteAudit" target="_blank" rel="noopener">View the repo &rarr;</a>
+          </article>
+
+        </div>
       </div>
     </section>
 
@@ -204,6 +555,7 @@
             <div class="chips">
               <span class="chip">Git / GitHub</span><span class="chip">Linux</span><span class="chip">Arduino</span>
               <span class="chip">KiCad</span><span class="chip">LTSpice</span><span class="chip">Autodesk Fusion</span>
+              <span class="chip">NumPy</span><span class="chip">Streamlit</span>
               <span class="chip">Data Analysis</span>
             </div>
           </div>
@@ -233,6 +585,11 @@
       <div class="container reveal">
         <h2 class="section-title">Experience &amp; Leadership <span class="title-heart" aria-hidden="true">&#10084;</span></h2>
         <div class="timeline">
+          <div class="timeline-item card">
+            <p class="timeline-date">Spring 2027</p>
+            <h3>Spiking Artificial Neuron Research &mdash; John Martinson Honors College, Purdue</h3>
+            <p>Offered the project by Dr. Walter Leon-Salas in December 2026 and accepted, joining in Spring 2027. Designing and building a low-power analog board that emulates a spiking neuron &mdash; coin-cell powered, with potentiometers to adjust synaptic weights by hand &mdash; as a proof-of-concept prototype, tested, then used as a small network to control a robot.</p>
+          </div>
           <div class="timeline-item card">
             <p class="timeline-date">2025</p>
             <h3>Honors Mentor &amp; Team Lead &mdash; Purdue</h3>
